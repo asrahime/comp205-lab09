@@ -18,6 +18,26 @@ const inputSize = 224;
 /// Hints: img.copyResize(image, width: size, height: size, interpolation: img.Interpolation.linear);
 /// image.getPixel(x, y) gives a Pixel with .r, .g, .b (num). Loop y (rows) outside, x inside.
 Float32List toInputTensor(img.Image image, {int size = inputSize}) {
-  // TODO(1)
-  throw UnimplementedError('toInputTensor');
+  final resized = img.copyResize(
+    image,
+    width: size,
+    height: size,
+    interpolation: img.Interpolation.linear,
+  );
+
+  final tensor = Float32List(size * size * 3);
+
+  int index = 0;
+
+  for (int y = 0; y < size; y++) {
+    for (int x = 0; x < size; x++) {
+      final pixel = resized.getPixel(x, y);
+
+      tensor[index++] = pixel.r.toDouble();
+      tensor[index++] = pixel.g.toDouble();
+      tensor[index++] = pixel.b.toDouble();
+    }
+  }
+
+  return tensor;
 }
